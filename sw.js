@@ -1,4 +1,4 @@
-const CACHE = 'respira-152e615ff7';
+const CACHE = 'respira-abdbe3ab4c';
 const FILES = ["./","app.js","apple-touch-icon.png","figtree.woff2","fraunces.woff2","icon-192.png","icon-512.png","icon-maskable.png","icon.svg","index.html","manifest.webmanifest","styles.css"];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
