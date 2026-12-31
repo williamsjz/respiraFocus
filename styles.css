@@ -48,11 +48,11 @@ main { flex: 1; display: flex; flex-direction: column; align-items: center; just
 .word { font: 400 clamp(30px, 9vw, 40px)/1.1 Fraunces, Georgia, serif; }
 .count { font-size: 24px; font-weight: 500; font-variant-numeric: tabular-nums; }
 
-.status { min-height: 28px; display: grid; place-items: center; text-align: center; }
-.dots { display: flex; gap: 10px; }
-.dots i { width: 8px; height: 8px; border-radius: 50%; background: rgb(236 253 245 / .2); transition: background .4s, transform .4s; }
-.dots i.on { background: var(--aqua); transform: scale(1.25); }
-.done { color: var(--aqua); font-weight: 500; }
+.status { min-height: 44px; display: grid; place-items: center; text-align: center; }
+.durations { display: flex; gap: 8px; }
+.durations button { min-height: 44px; padding: 0 16px; border-radius: 99px; border: 1px solid var(--line); font-weight: 500; font-variant-numeric: tabular-nums; }
+.durations button[aria-pressed='true'] { background: rgb(16 185 129 / .25); border-color: var(--green); }
+.remaining { color: var(--soft); font-variant-numeric: tabular-nums; }
 
 .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; min-height: 56px; }
 .primary, .ghost { min-height: 56px; padding: 0 30px; border-radius: 99px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-size: 18px; font-weight: 600; transition: transform .18s, background .18s; }
@@ -91,8 +91,32 @@ small { font-size: 13px; color: var(--soft); }
 .row input:disabled { opacity: .4; }
 .wide { width: 100%; margin-top: 8px; }
 
+.sounds { border: 0; }
+.sounds legend { font-weight: 600; color: var(--aqua); }
+.row input[type='radio'] { width: 24px; height: 24px; border: 2px solid var(--soft); background: none; }
+.row input[type='radio']::after { display: none; }
+.row input[type='radio']:checked { border: 7px solid var(--green); background: var(--mint); }
+
+.cal-head { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+.cal-head h3 { font: 400 19px Fraunces, Georgia, serif; }
+.cal-head h3::first-letter { text-transform: uppercase; }
+.icon-btn:disabled { opacity: .3; cursor: default; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; justify-items: center; align-items: center; margin-bottom: 8px; }
+.cal-grid span { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; font-size: 14px; font-variant-numeric: tabular-nums; }
+.cal-grid .on { background: var(--green); color: var(--deep); font-weight: 700; }
+.cal-grid .today { box-shadow: 0 0 0 2px var(--aqua); }
+
+/* Computadora y tableta */
+@media (min-width: 800px) and (min-height: 700px) {
+  .top { max-width: 1100px; padding-top: 28px; }
+  .orb { width: min(52dvh, 520px); }
+  .word { font-size: 52px; }
+  .count { font-size: 30px; }
+  .sheet { margin: auto; border-bottom: 1px solid var(--line); border-radius: 28px; }
+}
+
 /* Pantallas bajas u horizontales */
-@media (max-height: 560px) { .orb { width: min(60vw, 40dvh, 360px); } .word { font-size: 24px; } .count { font-size: 18px; } main { gap: 8px; } .top { padding-block: 6px; } }
+@media (max-height: 560px) { .orb { width: min(60vw, 34dvh, 360px); } .word { font-size: 24px; } .count { font-size: 18px; } main { gap: 6px; padding-bottom: 8px; } .mode { margin-top: 0; padding-block: 6px; } .top { padding-block: 6px; } }
 
 /* Movimiento reducido: la respiración se indica con luz, no con escala */
 @media (prefers-reduced-motion: reduce) {
